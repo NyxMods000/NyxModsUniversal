@@ -1,1 +1,1 @@
-loadstring(game:HttpGet("https://cathub.fr/load/011edbc557ccf5e9a5a93a5a4f1108ef"))()
+print("uwu")
