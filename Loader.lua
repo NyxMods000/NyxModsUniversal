@@ -148,7 +148,8 @@ NyxModsUniversal.Window = Library:CreateWindow({
   Author = "NyxMods",
   Background = "rbxassetid://86507528059862",
   BackgroundImageTransparency = 0.5,
-  ToggleKey = Enum.KeyCode.RightShift
+  ToggleKey = Enum.KeyCode.RightShift,
+  ScrollBarEnabled = true,
 })
 
 for _,v in ipairs(NyxModsUniversal.TabsOrder) do
