@@ -534,7 +534,7 @@ local function Shoot(Animal)
 
  ShotFx:FireServer(AnimalPrimaryPart.Position)
  ShotTarget:FireServer(AnimalPrimaryPart,AnimalPrimaryPart.Position)
- HerdShoot:FireServer(HerdId,LuckySnipeSwitch.isOn(),1)
+ HerdShoot:FireServer(HerdId,LuckySnipeSwitch.isOn(),"1")
 end
 
 local function AutoShoot()
@@ -1235,6 +1235,12 @@ for i,Animal in ipairs(HerdView:GetChildren()) do
 end
 
 --// Events //--
+AfkStations.ChildAdded:Connect(function(Child)
+ if Child and Child:IsA("Model") and Child.Name == tostring(Client.UserId) then
+  AfkStation = Child
+ end
+end)
+
 HerdView.ChildAdded:Connect(function(Child)
  if not Child:IsA("Model") then return end
 
@@ -1266,7 +1272,7 @@ AfkStationGui.ChildAdded:Connect(function(Child)
 
  if AutoTrainManager.AutoX2Train then
   task.wait(AutoTrainManager.AutoX2Cooldown)
-  AfkBoost:FireServer(X2TapsCount)
+  AfkBoost:FireServer(tostring(X2TapsCount))
   task.wait(0.1)
   Child:Destroy()
  end
