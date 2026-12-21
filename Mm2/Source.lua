@@ -20,6 +20,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TeleportService = game:GetService("TeleportService")
 local TweenService = game:GetService("TweenService")
 
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Gameplay = Remotes:WaitForChild("Gameplay")
+local CoinCollected = Gameplay:WaitForChild("CoinCollected")
+
 
 local Client = Players.LocalPlayer
 
@@ -92,6 +96,8 @@ local Autofarm = {
  AutoRejoin = false,
  AutoFinishRound = false,
  Mode = "Normal", --//Normal or Underground
+ 
+ MaxCoins = 40,
 }
 
 local Target = {
@@ -1004,6 +1010,7 @@ local function GetCoinContainer()
                 local name = Instance.Name:lower()
                 if name:find("coin") and name:find("container") then
                         cachedCoinContainer = Instance
+                        print("CoinContainer Found")
                         return Instance
                 end
         end
@@ -1016,7 +1023,8 @@ local function GetClosestCoins()
         local RootPart = GetRootPart(Client)
 
         if not CoinContainer or not RootPart then
-                return
+         print("No se encontro el container o el rootpart")
+                return {}
         end
 
         local ClosestCoins = {}
@@ -1031,8 +1039,10 @@ local function GetClosestCoins()
         table.sort(ClosestCoins, function(A, B)
                 return (A.Position - rootPos).Magnitude < (B.Position - rootPos).Magnitude
         end)
-
-        return table.unpack(ClosestCoins)
+        
+        print("Retornando tabla")
+        print("Objetos: "..#ClosestCoins)
+        return ClosestCoins
 end
 
 local function CreateTween(Part, CFrameA, CFrameB, MaxTime)
@@ -1083,7 +1093,7 @@ local function InitAutofarm()
         local OriginalCoinCFrames = {}
 
         local function GetCoinsFolder()
-                return Workspace:FindFirstChild("Coins")
+                return GetCoinContainer()
         end
 
         local function StopTween()
@@ -1145,23 +1155,19 @@ local function InitAutofarm()
                 end
 
                 local CoinVisual = Coin:FindFirstChild("CoinVisual")
-                local MainCoin = CoinVisual and CoinVisual:FindFirstChild("MainCoin")
+                local MainCoin = CoinVisual
 
                 return MainCoin and MainCoin.Transparency <= 0
         end
 
         local function GetValidClosestCoin()
-                local Coins = {GetClosestCoins()}
-                if #Coins < 1 then
-                        return nil
-                end
-
-                for i = 1, #Coins do
-                        local Candidate = Coins[i]
-                        if IsCoinValid(Candidate) then
-                                return Candidate
-                        end
-                end
+                local Coins = GetClosestCoins()
+                
+                for _, Coin in ipairs(Coins) do
+        if IsCoinValid(Coin) then
+            return Coin
+        end
+    end
 
                 return nil
         end
@@ -1192,7 +1198,7 @@ local function InitAutofarm()
                 local Dead = PlayerInfo and PlayerInfo["Dead"]
                 local Killed = PlayerInfo and PlayerInfo["Killed"]
 
-                if (not CurrentCoins or CurrentCoins < 40) and (not Dead and not Killed) then
+                if (not CurrentCoins or CurrentCoins < Autofarm.MaxCoins) and (not Dead and not Killed) then
                  return
                 end
 
@@ -1396,7 +1402,7 @@ local function InitAutofarm()
                         return
                 end
 
-                if not CurrentCoins or CurrentCoins >= 40 then
+                if not CurrentCoins or CurrentCoins >= Autofarm.MaxCoins then
                         Workspace.Gravity = NormalGravity
                         return
                 end
@@ -2164,6 +2170,11 @@ TargetTab:CreateButton({
 })
 
 --// Events
+
+CoinCollected.OnClientEvent:Connect(function(Bolsa,Current,Max)
+ Autofarm.MaxCoins = tonumber(Max) or 40
+end)
+
 Players.PlayerAdded:Connect(function(Player)
  Player.CharacterAdded:Connect(function(Character)
   repeat task.wait() until GetRootPart(Player) or not Player
@@ -2182,7 +2193,7 @@ end
 
   local function OnKick()
   local Content = ""
-  print("1")
+  
   if Autofarm.Enabled then
    Content = Content.."\n getgenv().AutofarmEnabled = true"
   end
@@ -2197,23 +2208,18 @@ end
 
   Content = Content.."\n\n\n loadstring(game:HttpGet(''))()"
 
-  print("2")
 
   if Autofarm.AutoRejoin then
-   print("3")
    local Queue = queue_on_teleport or queueonteleport or queueOnTeleport or QueueOnTeleport
-   print("4")
    if Queue then
     Queue(Content)
    end
-   print("5")
 
    local PlaceId = game.PlaceId
    local JobId = game.JobId
-   print("6")
 
    TeleportService:TeleportToPlaceInstance(PlaceId,JobId,Client)
-   print("7")
+   
   end
 
   end
@@ -2380,9 +2386,7 @@ UserInputService.InputBegan:Connect(function(Input,GameProcessed)
    Hitbox()
   end
  elseif Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-  print("Click detectado")
   ClickStart = Input.Position
-  print("Click guardado")
  end
 end)
 
@@ -2392,30 +2396,23 @@ UserInputService.InputEnded:Connect(function(Input,GameProcessed)
  end
 
  if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-  
-  print("Fin del click detectado")
-  
+
   if ClickStart ~= nil then
   local Movement = (ClickStart - Input.Position).Magnitude
 
   if Movement <= MaxMovement then
-    print("Movimiento del click Menor")
    if Sheriff.SilentAim then
     local Gun = FindGun(Client)
     if Gun then
      local Character = Client and Client.Character
      if Character then
       if Gun.Parent == Character then
-       print("Disparando")
        ShootMurderer(false)
-       print("Disparo exitoso")
       end
      end
     end
    end
   end
-  
-  print("Fin del click")
 
   end
 end
