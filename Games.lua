@@ -19,7 +19,7 @@ local Config = {
   ["Forsaken"] = "https://rawscripts.net/raw/Forsaken-Catsaken-Keyless-100-features-script-with-full-autoblock-237661",
   ["Blade Ball"] = "https://gist.githubusercontent.com/foreverspacexc-blip/a6314a7e288864eed8a004246cf25ab4/raw/e6d4befa29136f073f0658851e0b05fc6e6eaade/gistfile1.txt",
   ["Prison Life (Key)"] = "https://scripts.getv3.lol/sportsclub.luau",
-  ["The Strongest Battlegrounds"] = "https://scriptblox.com/raw/Universal-Script-Iridium-Hub-237080",
+  ["The Strongest Battlegrounds"] = "https://api.jnkie.com/api/v1/luascripts/public/bd4d4dab8e75f0888883bcbd48246c23037639f756120d2fc14946d4169140c2/download",
   }
 }
 
