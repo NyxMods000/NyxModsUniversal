@@ -115,6 +115,7 @@ getgenv().NyxModsUniversal = {
     "Protections",
     "Misc",
     "Part Abuse",
+    "Global Chat",
     "Credits",
   },
   TabsUrl = {
@@ -137,6 +138,7 @@ getgenv().NyxModsUniversal = {
     ["Part Abuse"] = "https://raw.githubusercontent.com/NyxMods000/NyxModsUniversal/refs/heads/main/PartAbuse.lua",
     Credits = "https://raw.githubusercontent.com/NyxMods000/NyxModsUniversal/refs/heads/main/Credits.lua",
     ["Silent Aim"] = "https://raw.githubusercontent.com/NyxMods000/NyxModsUniversal/refs/heads/main/SilentAim.lua",
+    ["Global Chat"] = "https://raw.githubusercontent.com/NyxMods000/NyxModsUniversal/refs/heads/main/GlobalChat.lua"
   },
 }
 
