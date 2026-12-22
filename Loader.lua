@@ -95,6 +95,7 @@ end
 
 getgenv().NyxModsUniversal = {
   Version = "0.1.2",
+  Library = Library,
   Window = nil,
   TabsOrder = {
     "Home",
