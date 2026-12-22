@@ -20,7 +20,7 @@ local HttpService = game:GetService("HttpService")
 local Client = Players.LocalPlayer
 
 local MAX_MESSAGES = 50
-local MAX_LENGTH = 100
+local MAX_LENGTH = 200
 local CONFIG_FILE = "NyxModsGlobalChat.json"
 
 -- ===================== CONFIG =====================
